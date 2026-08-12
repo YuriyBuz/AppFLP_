@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDEFEC">
+<title>Food Line · Пульт додатків</title>
+<meta name="description" content="Покажчик усіх виробничих і комерційних додатків Food Line Production.">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Пульт FL">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
+<style>
+/* ================================================================
+   FOOD LINE · ПУЛЬТ ДОДАТКІВ — «Змінна дошка»
+   Друкований покажчик: усе на одному аркуші, нічого не сховано.
+   Роль підіймає потрібне нагору, пошук відсіює зайве.
+   ================================================================ */
+:root{
+  --paper:#EDEFEC;
+  --card:#FFFFFF;
+  --ink:#151A18;
+  --ink-2:#59615D;
+  --ink-3:#8A918D;
+  --rule:#D5D9D5;
+  --rule-2:#E5E8E4;
+  --mark:#FFE066;
+  --press:#131816;
+
+  --cook:#B23A24;
+  --fill:#A66A00;
+  --pack:#3C5FA8;
+  --sales:#7B4785;
+  --people:#A54A63;
+  --raw:#47761F;
+  --water:#1D7266;
+
+  --head:150px;
+  --f:"Fira Sans",system-ui,-apple-system,sans-serif;
+  --fc:"Fira Sans Condensed","Fira Sans",system-ui,sans-serif;
+  --fm:"Fira Mono",ui-monospace,monospace;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#101413;
+    --card:#181D1B;
+    --ink:#E9EDEA;
+    --ink-2:#99A29D;
+    --ink-3:#6B726E;
+    --rule:#2A302D;
+    --rule-2:#212725;
+    --mark:#6E5F14;
+    --press:#E9EDEA;
+
+    --cook:#E0705A;
+    --fill:#E0A040;
+    --pack:#7E9CDC;
+    --sales:#BE8AC2;
+    --people:#DE93A8;
+    --raw:#8FC163;
+    --water:#4FB3A2;
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--f);font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+
+mark{
+  background:linear-gradient(100deg,transparent 0,var(--mark) 5%,var(--mark) 95%,transparent 100%);
+  color:inherit;padding:0 .1em;border-radius:2px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+
+.page{max-width:1180px;margin:0 auto;padding:0 18px 72px}
+
+/* ================= ШАПКА ================= */
+.head{
+  position:sticky;top:0;z-index:30;background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.head__in{max-width:1180px;margin:0 auto;padding:0 18px}
+
+.row1{display:flex;align-items:center;gap:14px;padding:11px 0 10px}
+.logo{display:flex;align-items:baseline;gap:9px;min-width:0}
+.logo b{
+  font-family:var(--fc);font-weight:700;font-size:19px;
+  letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;
+}
+.logo span{
+  font-family:var(--fm);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;
+}
+
+.find{position:relative;flex:1;min-width:130px;max-width:440px;margin-left:auto}
+.find input{
+  width:100%;height:42px;padding:0 40px 0 38px;
+  background:var(--card);border:1px solid var(--rule);border-radius:6px;
+  font-family:inherit;font-size:15px;color:var(--ink);
+}
+.find input::placeholder{color:var(--ink-3)}
+.find input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--mark)}
+.find .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);display:flex;pointer-events:none}
+.find .kb{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font-family:var(--fm);font-size:11px;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:3px;padding:1px 6px;pointer-events:none;
+}
+.find input:focus ~ .kb{display:none}
+
+.tools{display:flex;align-items:center;gap:8px}
+.tbtn{
+  height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--card);font-size:13px;color:var(--ink-2);white-space:nowrap;
+}
+.tbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+.net{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.net i{width:7px;height:7px;border-radius:50%;background:var(--raw)}
+.net.off i{background:var(--cook)}
+
+/* ---------- вибір ролі ---------- */
+.who{display:flex;align-items:center;gap:8px;padding:0 0 11px;overflow-x:auto;scrollbar-width:none}
+.who::-webkit-scrollbar{display:none}
+.who__lab{
+  font-family:var(--fc);font-weight:600;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);flex:none;padding-right:2px;
+}
+.role{
+  flex:none;height:38px;padding:0 15px;border-radius:6px;
+  border:1px solid var(--rule);background:var(--card);
+  font-family:var(--fc);font-weight:600;font-size:15px;letter-spacing:.01em;color:var(--ink-2);
+  display:flex;align-items:center;gap:7px;
+}
+.role:hover{border-color:var(--ink-3);color:var(--ink)}
+.role.on{background:var(--press);border-color:var(--press);color:var(--paper)}
+.role s{font-family:var(--fm);font-size:11px;text-decoration:none;opacity:.6}
+
+/* ================= СЕКЦІЇ ================= */
+.sec{margin:0 0 4px}
+.sec__h{
+  position:sticky;top:var(--head);z-index:20;
+  display:flex;align-items:baseline;gap:12px;
+  padding:22px 0 7px;background:var(--paper);
+}
+.sec__h h2{
+  margin:0;font-family:var(--fc);font-weight:700;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;
+}
+.sec__h .ln{flex:1;height:1px;background:var(--rule);transform:translateY(-3px)}
+.sec__h .n{font-family:var(--fm);font-size:12px;color:var(--ink-3)}
+.sec__note{font-size:13px;color:var(--ink-3);padding:0 0 10px}
+
+/* ---------- великі плитки: те, що потрібно вам ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px}
+.tile{
+  position:relative;display:flex;flex-direction:column;gap:6px;
+  min-height:112px;padding:14px 14px 12px 17px;
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;
+}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:8px 0 0 8px;background:var(--c)}
+.tile:hover{border-color:var(--ink-3)}
+.tile.cur{border-color:var(--ink);box-shadow:0 0 0 3px var(--mark)}
+.tile h3{margin:0;font-size:17px;font-weight:600;line-height:1.25}
+.tile p{margin:0;font-size:13px;line-height:1.4;color:var(--ink-2);flex:1}
+.tile .z{
+  font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--c);
+}
+
+/* ---------- щільні рядки: повний покажчик ---------- */
+.rows{border-top:1px solid var(--rule-2)}
+.r{
+  position:relative;display:flex;align-items:center;gap:12px;
+  min-height:56px;padding:8px 40px 8px 15px;
+  border-bottom:1px solid var(--rule-2);background:var(--card);
+}
+.r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.r:hover{background:var(--paper)}
+.r.cur{box-shadow:inset 0 0 0 2px var(--ink)}
+.r__n{min-width:0;flex:1 1 auto}
+.r__n b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+.r__n span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r__repo{
+  flex:0 0 auto;max-width:190px;font-family:var(--fm);font-size:11.5px;color:var(--ink-3);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:2;
+}
+.r__repo:hover{color:var(--ink)}
+.r__d{flex:0 0 auto;font-family:var(--fm);font-size:11.5px;color:var(--ink-3)}
+.r__z{
+  flex:0 0 92px;font-family:var(--fm);font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--c);text-align:right;
+}
+.r__s{
+  flex:0 0 auto;font-family:var(--fm);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:3px;padding:1px 5px;
+}
+.go{position:absolute;inset:0;z-index:1}
+.star{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  color:var(--rule);border-radius:4px;
+}
+.tile .star{top:8px;right:6px;transform:none}
+.star:hover{color:var(--ink-2)}
+.star.on{color:var(--fill)}
+
+/* ---------- архів ---------- */
+.arch{margin-top:26px}
+.arch>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
+  padding:12px 0;border-top:1px solid var(--rule);
+  font-family:var(--fc);font-weight:600;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.arch>summary::-webkit-details-marker{display:none}
+.arch>summary:hover{color:var(--ink)}
+.arch>summary::after{content:"+";font-family:var(--fm);font-size:15px}
+.arch[open]>summary::after{content:"–"}
+
+.none{
+  border:1px dashed var(--rule);border-radius:8px;background:var(--card);
+  padding:34px 20px;text-align:center;color:var(--ink-2);font-size:14px;
+}
+.none b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+
+.foot{
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+  margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--fm);font-size:11px;color:var(--ink-3);
+}
+.foot a{border-bottom:1px solid var(--rule)}
+.foot a:hover{color:var(--ink)}
+.foot .sp{margin-left:auto}
+
+#toast{
+  position:fixed;z-index:60;right:16px;bottom:16px;display:none;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:10px 12px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.16);
+  margin-bottom:env(safe-area-inset-bottom,0px);
+}
+#toast.show{display:flex}
+
+/* ================= МОБІЛЬНІ ================= */
+@media (max-width:720px){
+  .page{padding:0 12px 60px}
+  .head__in{padding:0 12px}
+  .row1{flex-wrap:wrap;gap:10px}
+  .logo{order:1}
+  .tools{order:2;margin-left:auto}
+  .find{order:3;flex-basis:100%;max-width:none;margin-left:0}
+  .find .kb,.net{display:none}
+  .r{padding:9px 38px 9px 14px;min-height:62px}
+  .r__repo,.r__d,.r__s{display:none}
+  .r__z{flex:0 0 auto;font-size:10px}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+}
+
+/* ================= ДРУК ================= */
+@media print{
+  .head,.tools,.star,.arch>summary,#toast{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .page{max-width:none;padding:0}
+  .r,.tile{background:#fff;border-color:#bbb;break-inside:avoid}
+  .sec__h{position:static}
+  .arch[open]{display:block}
+  .r__repo::after{content:" — yuriybuz.github.io/" attr(data-repo) "/";color:#555}
+}
+</style>
+</head>
+<body>
+
+<header class="head" id="head">
+  <div class="head__in">
+    <div class="row1">
+      <div class="logo"><b>Food Line</b><span>Пульт додатків</span></div>
+      <div class="find">
+        <span class="ic" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Назва, ділянка, роль, репозиторій" aria-label="Пошук додатків">
+        <span class="kb">/</span>
+      </div>
+      <div class="tools">
+        <span class="net" id="net"><i></i><span id="netText">41</span></span>
+        <button class="tbtn" id="btnInstall" hidden>Встановити</button>
+        <a class="tbtn" href="https://github.com/YuriyBuz?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="who" id="who"><span class="who__lab">Я —</span></div>
+  </div>
+</header>
+
+<main class="page" id="page"></main>
+
+<div id="toast" role="status">
+  <b>Є новіша версія пульта</b>
+  <button class="tbtn" id="btnUpdate">Оновити</button>
+</div>
+
+<script>
+/* ================================================================
+   КАТАЛОГ — щоб додати додаток, впишіть один рядок у APPS
+   ================================================================ */
+const OWNER = 'YuriyBuz';
+
+const ZONES = [
+  {id:'raw',    label:'Сировина'},
+  {id:'water',  label:'Вода · ХВО'},
+  {id:'cook',   label:'Варка'},
+  {id:'fill',   label:'Розлив'},
+  {id:'pack',   label:'Пакування'},
+  {id:'sales',  label:'Збут'},
+  {id:'people', label:'Персонал'}
+];
+
+const GROUPS = [
+  {id:'daily', label:'Щоденний контур'},
+  {id:'sales', label:'Замовлення та збут'},
+  {id:'plan',  label:'Планування та запаси'},
+  {id:'ref',   label:'Інструкції та довідники'},
+  {id:'learn', label:'Навчання і тести'}
+];
+
+const STATES = {live:'робочий', doc:'інструкція', test:'навчання', arch:'архів'};
+const ROLES  = ['Майстер','Контролер','Механік','Оператор','Збут','Персонал'];
+
+const APPS = [
+  {repo:'registration', name:'Реєстрація зміни', desc:'Кіоск на планшеті: початок і кінець зміни, звірка табеля.', group:'daily', zone:'people', roles:['Персонал'], state:'live', upd:'2026-08-02'},
+  {repo:'shift-checklist', name:'Портал майстра зміни', desc:'Чек-листи по ділянках і контроль виконання за зміну.', group:'daily', zone:'cook', roles:['Майстер'], state:'live', upd:'2026-07-23'},
+  {repo:'shift-checklist_QC', name:'QC Master', desc:'Зміновий контур контролера на лінії розливу.', group:'daily', zone:'fill', roles:['Контролер'], state:'live', upd:'2025-12-27'},
+  {repo:'quality-controller-notebook.', name:'Цифровий блокнот QC', desc:'Вхідний контроль, варка, мийка, вода, пакування, маркування.', group:'daily', zone:'cook', roles:['Контролер'], state:'live', upd:'2026-08-09'},
+  {repo:'mechanic-checklist', name:'Чек-лист механіка зміни', desc:'Обхід обладнання і фіксація стану вузлів.', group:'daily', zone:'pack', roles:['Механік'], state:'live', upd:'2026-06-06'},
+  {repo:'AIScaner', name:'Завдання на варку', desc:'Сканування завдання, фото у Drive, звірка рецептури.', group:'daily', zone:'cook', roles:['Контролер','Оператор'], state:'live', upd:'2026-07-30'},
+  {repo:'WATER-TREATMENT-UNIT-checklist', name:'Чек-лист ХВО', desc:'Контроль роботи станції водопідготовки за зміну.', group:'daily', zone:'water', roles:['Механік'], state:'live', upd:'2025-11-15'},
+  {repo:'portal', name:'Портал працівника', desc:'Графік, підміни, тести — усе в одному вікні.', group:'daily', zone:'people', roles:['Персонал'], state:'live', upd:'2026-07-16'},
+
+  {repo:'orderFLP-6-', name:'Замовлення соусів · FLP-6', desc:'Бланк на 6 позицій із відправкою на пошту.', group:'sales', zone:'sales', roles:['Збут'], state:'live', upd:'2026-08-10'},
+  {repo:'orderFLP-13-', name:'Замовлення соусів · FLP-13', desc:'Бланк на 13 позицій із відправкою на пошту.', group:'sales', zone:'sales', roles:['Збут'], state:'live', upd:'2026-08-11'},
+  {repo:'orderFLP-19-', name:'Замовлення соусів · FLP-19', desc:'Бланк на 19 позицій із відправкою на пошту.', group:'sales', zone:'sales', roles:['Збут'], state:'live', upd:'2026-08-11'},
+  {repo:'Commercial-Intelligence-API', name:'Комерційний пульт', desc:'Продажі, мережі та маржа в одному розрізі.', group:'sales', zone:'sales', roles:['Збут'], state:'live', upd:'2026-08-09'},
+  {repo:'complaint', name:'Створення рекламації', desc:'Оформлення претензії з фото і передачею в якість.', group:'sales', zone:'sales', roles:['Збут','Контролер'], state:'live', upd:'2025-09-29'},
+
+  {repo:'MRP_Import', name:'MRP · Supply Deck', desc:'Потреба в сировині та горизонт постачання по блоках.', group:'plan', zone:'raw', roles:['Збут','Майстер'], state:'live', upd:'2026-08-08'},
+  {repo:'Supply_Planner', name:'Планувальник сировини', desc:'Розрахунок закупівель під план виробництва.', group:'plan', zone:'raw', roles:['Збут'], state:'live', upd:'2026-07-21'},
+  {repo:'Spare-parts-mechanical-service', name:'Облік ЗІП', desc:'Запчастини механічної служби: залишки і видача.', group:'plan', zone:'pack', roles:['Механік'], state:'live', upd:'2026-04-25'},
+  {repo:'schedule', name:'Графік роботи', desc:'Розстановка працівників по змінах на місяць.', group:'plan', zone:'people', roles:['Майстер','Персонал'], state:'live', upd:'2026-03-28'},
+  {repo:'R-D', name:'R&D Deck', desc:'Розробка нових продуктів: статуси і етапи проєктів.', group:'plan', zone:'cook', roles:['Контролер'], state:'live', upd:'2026-08-11'},
+
+  {repo:'Ingredient_Compatibility_Matrix', name:'Сумісність сировини PRO', desc:'Сканер: що з чим можна ставити поруч на зберігання.', group:'ref', zone:'raw', roles:['Контролер','Оператор'], state:'doc', upd:'2026-06-21'},
+  {repo:'raw_material', name:'Переробка сировини', desc:'Порядок підготовки сировини перед подачею у варку.', group:'ref', zone:'raw', roles:['Оператор'], state:'doc', upd:'2026-04-30'},
+  {repo:'Instructions-for-monitoring-water-quality', name:'Контроль якості води', desc:'Що, коли і чим міряти на станції ХВО.', group:'ref', zone:'water', roles:['Контролер','Механік'], state:'doc', upd:'2026-04-26'},
+  {repo:'washing_water_tanks', name:'Санобробка накопичувачів води', desc:'Регламент мийки синіх ємностей запасу води.', group:'ref', zone:'water', roles:['Оператор'], state:'doc', upd:'2026-06-20'},
+  {repo:'tank_washing', name:'Санітарна обробка ємностей', desc:'Мийка варильних і проміжних ємностей.', group:'ref', zone:'cook', roles:['Оператор'], state:'doc', upd:'2026-06-08'},
+  {repo:'Troubleshooting', name:'Усунення несправностей', desc:'Пам\u2019ятка оператора: типові збої і що робити першим.', group:'ref', zone:'cook', roles:['Оператор','Механік'], state:'doc', upd:'2026-07-04'},
+  {repo:'Rules-for-the-transition-between-batches-Bottling-', name:'Перехід між партіями', desc:'Правила переналагодження лінії розливу.', group:'ref', zone:'fill', roles:['Майстер','Оператор'], state:'doc', upd:'2025-12-13'},
+  {repo:'TechInst', name:'Налаштування обладнання', desc:'Технічні інструкції з параметрами по вузлах.', group:'ref', zone:'pack', roles:['Механік'], state:'doc', upd:'2026-07-24'},
+  {repo:'TechInst_PWA', name:'Налаштування обладнання · PWA', desc:'Та сама база, встановлюється на планшет офлайн.', group:'ref', zone:'pack', roles:['Механік'], state:'doc', upd:'2026-07-19'},
+  {repo:'Smart_code', name:'Довідник SMART КОД', desc:'Як читати і формувати код партії на упаковці.', group:'ref', zone:'pack', roles:['Оператор','Контролер'], state:'doc', upd:'2026-05-20'},
+  {repo:'viewport', name:'ПЕТ тара', desc:'Довідник по пляшці, кришці та етикетці.', group:'ref', zone:'pack', roles:['Оператор','Збут'], state:'doc', upd:'2026-01-09'},
+  {repo:'Safety_instruction', name:'Інструкція з ТБ', desc:'Повна інструкція з техніки безпеки на виробництві соусів.', group:'ref', zone:'people', roles:['Персонал'], state:'doc', upd:'2026-05-30'},
+
+  {repo:'TEST_1', name:'Тест: паспорт якості', desc:'Перевірка знань за FSSC 22000 v6.', group:'learn', zone:'people', roles:['Контролер'], state:'test', upd:'2026-06-03'},
+  {repo:'TEST_3', name:'Тест: техніка безпеки', desc:'Вхідна перевірка знань з ТБ.', group:'learn', zone:'people', roles:['Персонал'], state:'test', upd:'2026-06-03'},
+  {repo:'TEST_4', name:'Компетенції: майстер зміни', desc:'Оцінка знань перед допуском до зміни.', group:'learn', zone:'people', roles:['Майстер'], state:'test', upd:'2026-06-01'},
+  {repo:'TEST_5', name:'Компетенції: контролер якості', desc:'Оцінка знань перед допуском до контролю.', group:'learn', zone:'people', roles:['Контролер'], state:'test', upd:'2026-06-02'},
+  {repo:'TEST_6', name:'Компетенції: механік зміни', desc:'Оцінка знань перед допуском до обслуговування.', group:'learn', zone:'people', roles:['Механік'], state:'test', upd:'2026-06-02'},
+
+  {repo:'task-scanner', name:'Завдання на варку · стара версія', desc:'Замінено на AIScaner.', group:'arch', zone:'cook', roles:['Контролер'], state:'arch', upd:'2026-04-20'},
+  {repo:'ERP', name:'MRP Import · попередня версія', desc:'Замінено на MRP · Supply Deck.', group:'arch', zone:'raw', roles:['Збут'], state:'arch', upd:'2026-04-06'},
+  {repo:'test_2', name:'Тест: техніка безпеки · дубль', desc:'Дублює TEST_3.', group:'arch', zone:'people', roles:['Персонал'], state:'arch', upd:'2026-04-01'},
+  {repo:'Store_check', name:'Store check', desc:'Python-скрипт збору даних по мережах, без вебсторінки.', group:'arch', zone:'sales', roles:['Збут'], state:'arch', upd:'2026-05-18', nopage:true},
+  {repo:'EMP', name:'EMP', desc:'Лише README, сторінки немає.', group:'arch', zone:'people', roles:['Персонал'], state:'arch', upd:'2026-05-20', nopage:true},
+  {repo:'instruction', name:'instruction', desc:'Порожній репозиторій.', group:'arch', zone:'people', roles:['Персонал'], state:'arch', upd:'2026-05-17', nopage:true}
+];
+
+/* ================= СЛУЖБОВЕ ================= */
+const store = (() => {
+  let mem = {}, ok = true;
+  try { localStorage.setItem('__fl','1'); localStorage.removeItem('__fl'); } catch(e){ ok = false; }
+  return {
+    get(k){ try { return ok ? localStorage.getItem(k) : (mem[k] ?? null); } catch(e){ return mem[k] ?? null; } },
+    set(k,v){ try { ok ? localStorage.setItem(k,v) : (mem[k]=v); } catch(e){ mem[k]=v; } }
+  };
+})();
+
+const el  = id => document.getElementById(id);
+const Z   = id => (ZONES.find(z => z.id === id) || {label:''}).label;
+const link = a => a.nopage ? `https://github.com/${OWNER}/${a.repo}` : `https://${OWNER.toLowerCase()}.github.io/${a.repo}/`;
+const dmy = s => { const p = s.split('-'); return `${p[2]}.${p[1]}.${p[0].slice(2)}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* пошуковий рядок: назва, опис, ділянка, ролі, стан, репозиторій */
+APPS.forEach(a => {
+  a.hay = [a.name, a.desc, a.repo, Z(a.zone), a.roles.join(' '), STATES[a.state]]
+          .join(' ').toLowerCase();
+});
+
+const S = {
+  q:'',
+  role: store.get('flboard:role') || 'all',
+  favs: new Set(JSON.parse(store.get('flboard:favs') || '[]')),
+  cur: -1
+};
+
+const tokens = () => S.q ? S.q.split(/\s+/).filter(Boolean) : [];
+
+/* Українська словозміна: «вода» має знаходити «води», «воду», «водопідготовка».
+   Повноцінний стемер тут зайвий — вистачає відрізати хвіст слова. */
+function stems(t){
+  const out = [t];
+  if (t.length >= 4) out.push(t.slice(0, -1));
+  if (t.length >= 6) out.push(t.slice(0, -2));
+  return out.filter(s => s.length >= 3 || s === t);
+}
+const hits = a => tokens().every(t => stems(t).some(s => a.hay.includes(s)));
+
+const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/* підсвічування збігів — маркером, як на паперовому аркуші */
+function hi(text){
+  const ts = tokens();
+  if (!ts.length) return esc(text);
+  const pats = [];
+  for (const t of ts) for (const s of stems(t)) if (s.length >= 3) pats.push(s);
+  if (!pats.length) return esc(text);
+  pats.sort((a, b) => b.length - a.length);
+
+  let rx;
+  try {
+    rx = new RegExp('(?:' + pats.map(escRx).join('|') + ')[\\p{L}\\p{N}_-]*', 'giu');
+  } catch(e){
+    rx = new RegExp('(?:' + pats.map(escRx).join('|') + ')\\w*', 'gi');
+  }
+
+  let out = '', last = 0, m;
+  while ((m = rx.exec(text)) !== null){
+    if (!m[0].length){ rx.lastIndex++; continue; }
+    out += esc(text.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
+/* ================= ВИБІР РОЛІ ================= */
+function buildWho(){
+  const box = el('who');
+  box.innerHTML = '<span class="who__lab">Я —</span>';
+  const add = (id, label, count) => {
+    const b = document.createElement('button');
+    b.className = 'role' + (S.role === id ? ' on' : '');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(S.role === id));
+    b.innerHTML = esc(label) + (count != null ? `<s>${count}</s>` : '');
+    b.addEventListener('click', () => {
+      S.role = S.role === id ? 'all' : id;
+      store.set('flboard:role', S.role);
+      render();
+      scrollTo({top:0, behavior:'smooth'});
+    });
+    box.appendChild(b);
+  };
+  add('all', 'Всі');
+  ROLES.forEach(r => add(r, r, APPS.filter(a => a.roles.includes(r) && a.state !== 'arch').length));
+}
+
+/* ================= ЕЛЕМЕНТИ ================= */
+function starBtn(a){
+  const fav = S.favs.has(a.repo);
+  const b = document.createElement('button');
+  b.className = 'star' + (fav ? ' on' : '');
+  b.type = 'button';
+  b.setAttribute('aria-pressed', String(fav));
+  b.title = fav ? 'Відкріпити' : 'Закріпити нагорі';
+  b.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="${fav ? 'currentColor' : 'none'}"
+    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></svg>`;
+  b.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    S.favs.has(a.repo) ? S.favs.delete(a.repo) : S.favs.add(a.repo);
+    store.set('flboard:favs', JSON.stringify([...S.favs]));
+    render();
+  });
+  return b;
+}
+
+function tile(a){
+  const d = document.createElement('article');
+  d.className = 'tile open-target';
+  d.style.setProperty('--c', `var(--${a.zone})`);
+  d.innerHTML = `
+    <a class="go" href="${link(a)}" target="_blank" rel="noopener" aria-label="Відкрити ${esc(a.name)}"></a>
+    <h3>${hi(a.name)}</h3>
+    <p>${esc(a.desc)}</p>
+    <span class="z">${esc(Z(a.zone))}</span>`;
+  d.appendChild(starBtn(a));
+  return d;
+}
+
+function row(a){
+  const d = document.createElement('div');
+  d.className = 'r open-target';
+  d.style.setProperty('--c', `var(--${a.zone})`);
+  d.innerHTML = `
+    <a class="go" href="${link(a)}" target="_blank" rel="noopener" aria-label="Відкрити ${esc(a.name)}"></a>
+    <span class="r__n"><b>${hi(a.name)}</b><span>${esc(a.desc)}</span></span>
+    <a class="r__repo" data-repo="${esc(a.repo)}" href="https://github.com/${OWNER}/${a.repo}"
+       target="_blank" rel="noopener" title="Репозиторій">${esc(a.repo)}</a>
+    <span class="r__d">${dmy(a.upd)}</span>
+    <span class="r__s">${esc(STATES[a.state])}</span>
+    <span class="r__z">${esc(Z(a.zone))}</span>`;
+  d.appendChild(starBtn(a));
+  return d;
+}
+
+function head(title, count, note){
+  const f = document.createDocumentFragment();
+  const h = document.createElement('div');
+  h.className = 'sec__h';
+  h.innerHTML = `<h2>${esc(title)}</h2><span class="ln"></span><span class="n">${count}</span>`;
+  f.appendChild(h);
+  if (note){
+    const p = document.createElement('p');
+    p.className = 'sec__note';
+    p.textContent = note;
+    f.appendChild(p);
+  }
+  return f;
+}
+
+/* ================= ЗБІРКА СТОРІНКИ ================= */
+function render(){
+  const page = el('page');
+  page.innerHTML = '';
+  buildWho();
+
+  const shown = APPS.filter(hits);
+  const searching = tokens().length > 0;
+
+  /* 1. Нагору — закріплене і те, що потрібно вашій ролі */
+  if (!searching){
+    const favs = APPS.filter(a => S.favs.has(a.repo));
+    const mine = S.role === 'all' ? []
+      : APPS.filter(a => a.roles.includes(S.role) && a.state !== 'arch' && !S.favs.has(a.repo));
+    const top = [...favs, ...mine];
+
+    if (top.length){
+      const sec = document.createElement('section');
+      sec.className = 'sec';
+      sec.appendChild(head(
+        S.role === 'all' ? 'Закріплені' : 'Для вас · ' + S.role,
+        top.length,
+        S.role === 'all' ? null : 'Усе інше лишається нижче — роль нічого не ховає.'
+      ));
+      const g = document.createElement('div');
+      g.className = 'tiles';
+      top.forEach(a => g.appendChild(tile(a)));
+      sec.appendChild(g);
+      page.appendChild(sec);
+    } else if (S.role === 'all'){
+      const sec = document.createElement('section');
+      sec.className = 'sec';
+      sec.appendChild(head('Закріплені', 0));
+      const n = document.createElement('div');
+      n.className = 'none';
+      n.innerHTML = '<b>Тут поки порожньо</b>Оберіть свою роль угорі або натисніть зірку біля потрібного додатка — він підніметься сюди.';
+      sec.appendChild(n);
+      page.appendChild(sec);
+    }
+  }
+
+  /* 2. Повний покажчик — завжди на місці */
+  const usedTop = new Set(searching ? [] :
+    [...APPS.filter(a => S.favs.has(a.repo)).map(a => a.repo),
+     ...(S.role === 'all' ? [] : APPS.filter(a => a.roles.includes(S.role) && a.state !== 'arch').map(a => a.repo))]);
+
+  let listed = 0;
+  GROUPS.forEach(g => {
+    const items = shown.filter(a => a.group === g.id && !usedTop.has(a.repo));
+    if (!items.length) return;
+    listed += items.length;
+    const sec = document.createElement('section');
+    sec.className = 'sec';
+    sec.appendChild(head(g.label, items.length));
+    const box = document.createElement('div');
+    box.className = 'rows';
+    items.forEach(a => box.appendChild(row(a)));
+    sec.appendChild(box);
+    page.appendChild(sec);
+  });
+
+  /* 3. Архів */
+  const arch = shown.filter(a => a.group === 'arch' && !usedTop.has(a.repo));
+  if (arch.length){
+    const d = document.createElement('details');
+    d.className = 'arch';
+    if (searching) d.open = true;
+    d.innerHTML = `<summary>Архів і чернетки · ${arch.length}</summary>`;
+    const box = document.createElement('div');
+    box.className = 'rows';
+    arch.forEach(a => box.appendChild(row(a)));
+    d.appendChild(box);
+    page.appendChild(d);
+  }
+
+  if (!shown.length){
+    const n = document.createElement('div');
+    n.className = 'none';
+    n.innerHTML = '<b>Нічого не знайшлося</b>Спробуйте «вода», «варка», «механік», «інструкція» або назву репозиторію.';
+    page.appendChild(n);
+  }
+
+  /* 4. Підвал */
+  const f = document.createElement('footer');
+  f.className = 'foot';
+  f.innerHTML = `<span>показано ${shown.length} з ${APPS.length}</span>
+    <span>адреси: yuriybuz.github.io/&lt;репозиторій&gt;/</span>
+    <span class="sp">каталог станом на 12.08.2026</span>`;
+  page.appendChild(f);
+
+  el('netText').textContent = navigator.onLine ? `${shown.length} / ${APPS.length}` : 'без мережі';
+  S.cur = -1;
+  if (searching) moveCur(1);
+  measureHead();
+}
+
+/* ================= КЛАВІАТУРА ================= */
+const targets = () => [...document.querySelectorAll('.open-target')];
+function moveCur(step){
+  const t = targets();
+  if (!t.length) return;
+  t.forEach(n => n.classList.remove('cur'));
+  S.cur = S.cur < 0 ? (step > 0 ? 0 : t.length - 1)
+                    : (S.cur + step + t.length) % t.length;
+  const n = t[S.cur];
+  n.classList.add('cur');
+  n.scrollIntoView({block:'nearest'});
+}
+function openCur(){
+  const n = targets()[S.cur];
+  const a = n && n.querySelector('.go');
+  if (a) window.open(a.href, '_blank', 'noopener');
+}
+
+addEventListener('keydown', e => {
+  const q = el('q');
+  const typing = document.activeElement === q;
+  if (e.key === '/' && !typing){ e.preventDefault(); q.focus(); q.select(); return; }
+  if (e.key === 'ArrowDown'){ e.preventDefault(); moveCur(1); return; }
+  if (e.key === 'ArrowUp'){ e.preventDefault(); moveCur(-1); return; }
+  if (e.key === 'Enter' && S.cur >= 0){ e.preventDefault(); openCur(); return; }
+  if (e.key === 'Escape'){
+    if (q.value){ q.value = ''; S.q = ''; render(); }
+    q.blur();
+  }
+});
+
+el('q').addEventListener('input', e => { S.q = e.target.value.trim().toLowerCase(); render(); });
+
+/* ================= ЛИПКІ ЗАГОЛОВКИ ================= */
+function measureHead(){
+  const h = el('head').offsetHeight || 150;
+  document.documentElement.style.setProperty('--head', h + 'px');
+}
+addEventListener('resize', measureHead, {passive:true});
+
+/* ================= ПУСК ================= */
+render();
+measureHead();
+if (matchMedia('(min-width: 900px)').matches) el('q').focus({preventScroll:true});
+
+/* ================= МЕРЕЖА, ВСТАНОВЛЕННЯ, ОНОВЛЕННЯ ================= */
+function netState(){
+  el('net').classList.toggle('off', !navigator.onLine);
+  el('netText').textContent = navigator.onLine ? `${APPS.filter(hits).length} / ${APPS.length}` : 'без мережі';
+}
+addEventListener('online', netState);
+addEventListener('offline', netState);
+
+let deferred = null;
+const btnInstall = el('btnInstall');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btnInstall.hidden = false; });
+btnInstall.addEventListener('click', async () => {
+  if (!deferred) return;
+  btnInstall.hidden = true;
+  deferred.prompt();
+  await deferred.userChoice;
+  deferred = null;
+});
+addEventListener('appinstalled', () => { btnInstall.hidden = true; deferred = null; });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      const offer = worker => {
+        if (!worker) return;
+        el('toast').classList.add('show');
+        el('btnUpdate').onclick = () => { worker.postMessage('skip-waiting'); el('toast').classList.remove('show'); };
+      };
+      if (reg.waiting) offer(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) offer(nw);
+        });
+      });
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded) return; reloaded = true; location.reload();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) reg.update().catch(() => {});
+      });
+    }).catch(err => console.warn('[пульт] воркер не зареєструвався:', err));
+  });
+}
+</script>
+</body>
+</html>
